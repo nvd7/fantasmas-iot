@@ -13,10 +13,16 @@ data/
 # logs e temporários
 logs/
 *.log
+server.log
+server.err
+server.pid
 npm-debug.log*
 coverage/
 .tmp/
 tmp/
+
+# capturas locais de verificação
+screenshots/
 
 # sistema operacional / editores
 .DS_Store

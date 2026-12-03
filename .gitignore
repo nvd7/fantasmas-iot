@@ -1,0 +1,27 @@
+# dependências
+node_modules/
+
+# ambiente e dados locais
+.env
+.env.*
+!.env.example
+data/
+*.sqlite
+*.sqlite-*
+*.db
+
+# logs e temporários
+logs/
+*.log
+npm-debug.log*
+coverage/
+.tmp/
+tmp/
+
+# sistema operacional / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

@@ -18,3 +18,9 @@ export function recordAudit({ req, user = null, action, target = null, detail = 
     console.error('[audit] falha ao registrar evento:', error.message);
   }
 }
+
+/** Mantém o histórico alinhado com a política de privacidade publicada. */
+export function pruneAuditLog(retentionDays = 90) {
+  const cutoff = Date.now() - retentionDays * 24 * 60 * 60 * 1000;
+  run('DELETE FROM audit_log WHERE created_at < ?', cutoff);
+}

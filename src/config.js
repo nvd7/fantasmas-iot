@@ -70,6 +70,8 @@ export const config = Object.freeze({
   dbPath: path.join(dataDir, 'fantasmas-iot.db'),
   nodeEnv,
   isProduction,
+  isTest: process.env.NODE_ENV === 'test',
+  newsAutoFetch: process.env.NEWS_AUTOFETCH !== '0',
   publicOrigin,
   port: parseInteger(process.env.PORT, 'PORT', { min: 1, max: 65535, fallback: 3000 }),
   trustProxy: parseInteger(process.env.TRUST_PROXY, 'TRUST_PROXY', { min: 0, max: 10, fallback: 0 }),

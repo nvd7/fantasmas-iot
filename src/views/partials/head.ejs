@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> · Fantasmas IoT</title>
+<meta name="description" content="<%= description %>">
+<meta name="theme-color" content="#070b13">
+<meta name="robots" content="index, follow">
+<% if (typeof csrfToken !== 'undefined' && csrfToken) { %><meta name="csrf-token" content="<%= csrfToken %>">
+<% } %>
+<link rel="canonical" href="<%= siteUrl %><%= currentPath || '/' %>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fantasmas IoT">
+<meta property="og:title" content="<%= title %> · Fantasmas IoT">
+<meta property="og:description" content="<%= description %>">
+<meta property="og:url" content="<%= siteUrl %><%= currentPath || '/' %>">
+<meta property="og:image" content="<%= siteUrl %>/assets/img/logo.svg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">

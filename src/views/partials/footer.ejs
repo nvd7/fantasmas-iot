@@ -1,0 +1,56 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="Fantasmas IoT, página inicial">
+        <img src="/assets/img/logo.svg" width="44" height="44" alt="">
+        <span class="brand-text">
+          <strong>FANTASMAS</strong>
+          <small>IOT · TI &amp; WEB</small>
+        </span>
+      </a>
+      <p>Manutenção de computadores e notebooks, montagem, upgrades e criação de sites. Tecnologia com diagnóstico honesto e entrega no prazo.</p>
+    </div>
+
+    <div class="footer-col">
+      <h2>Serviços</h2>
+      <ul>
+        <li><a href="/#servicos">Manutenção de computadores</a></li>
+        <li><a href="/#servicos">Manutenção de notebooks</a></li>
+        <li><a href="/#servicos">Montagem e upgrade</a></li>
+        <li><a href="/#servicos">Criação de sites</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2>Contato</h2>
+      <ul>
+        <li><a href="tel:<%= settings.phoneE164 %>"><%= settings.phoneDisplay %></a></li>
+        <li><a href="mailto:<%= settings.email %>"><%= settings.email %></a></li>
+        <li><a href="<%= whatsappUrl %>" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        <li><a href="/#contato">Formulário de contato</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2>Atendimento</h2>
+      <ul>
+        <li><%= settings.hours %></li>
+        <li><%= settings.serviceArea %></li>
+        <li><a href="/noticias">Notícias de tecnologia</a></li>
+        <li><a href="/admin" rel="nofollow">Área restrita</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© <%= currentYear %> Fantasmas IoT. Todos os direitos reservados.</p>
+    <div class="footer-legal">
+      <a href="/privacidade">Política de privacidade</a>
+      <a href="/.well-known/security.txt">Segurança</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

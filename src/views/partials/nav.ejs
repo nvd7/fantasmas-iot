@@ -1,0 +1,33 @@
+<header class="site-header" data-header>
+  <div class="container nav-wrap">
+    <a class="brand" href="/" aria-label="Fantasmas IoT, página inicial">
+      <img src="/assets/img/logo.svg" width="46" height="46" alt="">
+      <span class="brand-text">
+        <strong>FANTASMAS</strong>
+        <small>IOT · TI &amp; WEB</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="menu-principal" aria-label="Navegação principal">
+      <a href="/#inicio" class="<%= currentPath === '/' ? 'is-active' : '' %>">Início</a>
+      <a href="/#servicos">Serviços</a>
+      <a href="/#portfolio">Portfólio</a>
+      <a href="/noticias" class="<%= currentPath === '/noticias' ? 'is-active' : '' %>">Notícias</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="nav-phone" href="tel:<%= settings.phoneE164 %>">
+        <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+        <span><%= settings.phoneDisplay %></span>
+      </a>
+      <a class="btn btn-whatsapp btn-sm" href="<%= whatsappUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp">
+        <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        <span class="btn-label">WhatsApp</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>

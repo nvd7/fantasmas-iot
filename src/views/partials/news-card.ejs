@@ -1,0 +1,17 @@
+<article class="news-card">
+  <a class="news-thumb" href="<%= item.link %>" target="_blank" rel="noopener noreferrer" aria-label="<%= item.title %>" tabindex="-1">
+    <% if (item.image_url) { %>
+      <img src="<%= item.image_url %>" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+    <% } else { %>
+      <span class="news-thumb-fallback"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>
+    <% } %>
+  </a>
+  <div class="news-body">
+    <div class="news-meta">
+      <span class="news-source"><%= item.source_name %></span>
+      <time datetime="<%= new Date(item.published_at).toISOString() %>"><%= relativeTime(item.published_at) %></time>
+    </div>
+    <h3><a href="<%= item.link %>" target="_blank" rel="noopener noreferrer"><%= item.title %></a></h3>
+    <% if (item.summary) { %><p><%= item.summary %></p><% } %>
+  </div>
+</article>

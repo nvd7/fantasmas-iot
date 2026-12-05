@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Fantasmas IoT">
+  <defs>
+    <linearGradient id="logo-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="logo-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121a2b"/>
+      <stop offset="1" stop-color="#0a101b"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="url(#logo-bg)"/>
+  <circle cx="60" cy="60" r="57" fill="none" stroke="url(#logo-ring)" stroke-opacity=".35" stroke-width="2"/>
+  <path fill="#ffffff" d="M60 18c-1.6 0-3.1 1-4 2.3L41.5 44c-1.9 2.7-2.9 6-2.9 9.3V79c0 6.4 5.1 9.6 10.5 5.4l5.5-4.2c2.9-2.2 6.9-2.2 9.8 0l5.5 4.2C75.4 88.6 80.5 85.4 80.5 79V53.3c0-3.3-1-6.6-2.9-9.3L64 20.3c-.9-1.3-2.4-2.3-4-2.3Z"/>
+  <circle cx="51.5" cy="53" r="4" fill="#0b1220"/>
+  <circle cx="68.5" cy="53" r="4" fill="#0b1220"/>
+  <path d="M51.5 61.5c1.7 5.1 4.9 7.7 8.5 7.7s6.8-2.6 8.5-7.7" fill="none" stroke="#0b1220" stroke-width="4.2" stroke-linecap="round"/>
+</svg>

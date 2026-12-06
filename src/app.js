@@ -124,10 +124,11 @@ function errorHandler(error, req, res, _next) {
     });
   }
 
-  if (!(error instanceof HttpError) && status < 500) {
+  if (status >= 500 && !(error instanceof HttpError)) {
     status = 500;
     message = 'Erro interno. Tente novamente em instantes.';
     code = 'internal_error';
+    if (!config.isProduction) message = String(error?.message ?? message);
   }
 
   if (req.path.startsWith('/api/')) {

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> · Fantasmas IoT</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="csrf-token" content="<%= csrfToken %>">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="login-body">
+<main class="login-wrap">
+  <a class="admin-brand login-brand" href="/" aria-label="Fantasmas IoT, voltar ao site">
+    <img src="/assets/img/logo.svg" width="52" height="52" alt="">
+    <span><strong>FANTASMAS</strong><small>IOT · TI &amp; WEB</small></span>
+  </a>
+
+  <div class="login-card">
+    <span class="login-eyebrow">Área restrita</span>
+    <h1>Acesso ao painel</h1>
+    <p>Entre com o e-mail e a senha do administrador. Não há cadastro público.</p>
+
+    <form data-login-form novalidate>
+      <div class="form-alert" data-login-error role="alert" hidden></div>
+
+      <div class="field">
+        <label for="login-email">E-mail</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" maxlength="254" required autofocus>
+      </div>
+      <div class="field">
+        <label for="login-password">Senha</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="200" required>
+      </div>
+
+      <button class="btn btn-primary btn-block" type="submit" data-login-submit>Entrar</button>
+    </form>
+
+    <a class="login-back" href="/">← Voltar para o site</a>
+  </div>
+
+  <p class="login-foot">Acesso monitorado. Tentativas inválidas são registradas.</p>
+</main>
+
+<script src="/assets/js/login.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> · Fantasmas IoT</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<main class="error-page error-page--full">
+  <div class="container error-inner">
+    <a class="brand" href="/" aria-label="Fantasmas IoT, página inicial">
+      <img src="/assets/img/logo.svg" width="52" height="52" alt="">
+      <span class="brand-text"><strong>FANTASMAS</strong><small>IOT · TI &amp; WEB</small></span>
+    </a>
+    <span class="error-code"><%= status %></span>
+    <h1><%= title %></h1>
+    <p><%= message %></p>
+    <div class="error-actions">
+      <a class="btn btn-primary" href="/">Ir para o início</a>
+      <a class="btn btn-ghost" href="/#contato">Falar com a gente</a>
+    </div>
+  </div>
+  <p class="error-footer">© <%= currentYear %> Fantasmas IoT</p>
+</main>
+</body>
+</html>

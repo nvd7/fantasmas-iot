@@ -1,0 +1,77 @@
+<%- include('partials/head', { title, description, siteUrl, currentPath }) %>
+<%- include('partials/icons') %>
+<%- include('partials/nav', { settings, currentPath, whatsappUrl }) %>
+
+<main id="conteudo">
+  <section class="page-hero page-hero--small">
+    <div class="container">
+      <span class="eyebrow">Privacidade</span>
+      <h1>Política de privacidade</h1>
+      <p class="lead">Curta, direta e sem letra miúda. Última atualização: dezembro de 2026.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container prose">
+      <h2>Quem somos</h2>
+      <p>
+        A Fantasmas IoT presta serviços de manutenção de computadores e notebooks e de criação de sites.
+        O contato pode ser feito pelo telefone <a href="tel:<%= settings.phoneE164 %>"><%= settings.phoneDisplay %></a>,
+        pelo WhatsApp ou pelo e-mail <a href="mailto:<%= settings.email %>"><%= settings.email %></a>.
+      </p>
+
+      <h2>Quais dados coletamos</h2>
+      <p>Quando você usa o formulário de contato, recebemos apenas o que você digita:</p>
+      <ul>
+        <li>nome, e-mail, telefone (opcional), assunto e mensagem;</li>
+        <li>confirmação de consentimento para retorno do contato;</li>
+        <li>data e hora do envio.</li>
+      </ul>
+      <p>
+        Para proteger o formulário contra abuso, registramos um identificador derivado do endereço IP
+        (hash SHA-256, não reversível) e o navegador utilizado. Não guardamos o IP em texto puro.
+      </p>
+
+      <h2>Para que usamos</h2>
+      <p>
+        Exclusivamente para responder ao seu contato, elaborar orçamento e manter o histórico do atendimento.
+        Não usamos os dados para publicidade, não vendemos e não compartilhamos com terceiros.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>
+        O site não usa cookies de rastreamento, analytics ou pixels de redes sociais. Usamos apenas cookies
+        técnicos de segurança: sessão do painel administrativo e proteção contra falsificação de formulário (CSRF).
+        O mural de notícias carrega imagens dos veículos originais; ao carregar, o servidor deles pode registrar
+        o acesso, como qualquer visita ao site de origem.
+      </p>
+
+      <h2>Por quanto tempo guardamos</h2>
+      <p>
+        Mensagens de contato ficam armazenadas enquanto forem úteis para o atendimento e podem ser apagadas
+        pelo próprio painel administrativo. Registros de segurança são mantidos por até 90 dias.
+      </p>
+
+      <h2>Seus direitos</h2>
+      <p>
+        Você pode pedir a confirmação, correção ou exclusão dos seus dados a qualquer momento pelo e-mail
+        <a href="mailto:<%= settings.email %>"><%= settings.email %></a>. Respondemos em até 15 dias.
+      </p>
+
+      <h2>Segurança</h2>
+      <p>
+        O site usa conexão criptografada em produção, validação de entrada, proteção CSRF, limite de tentativas,
+        senhas com hash e política de acesso restrito ao painel. Nenhum sistema é perfeito; se encontrar uma
+        vulnerabilidade, fale com a gente pelo e-mail acima.
+      </p>
+
+      <h2>Alterações</h2>
+      <p>
+        Se esta política mudar, a data de atualização no topo será revisada e a nova versão passa a valer
+        imediatamente. O uso do site após a mudança significa concordância com o texto atualizado.
+      </p>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer', { settings, whatsappUrl, currentYear }) %>

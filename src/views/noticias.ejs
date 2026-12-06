@@ -1,0 +1,66 @@
+<%- include('partials/head', { title, description, siteUrl, currentPath }) %>
+<%- include('partials/icons') %>
+<%- include('partials/nav', { settings, currentPath, whatsappUrl }) %>
+
+<main id="conteudo">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Notícias de tecnologia</span>
+      <h1>Informação que ajuda a decidir</h1>
+      <p class="lead">Um mural com o que importa em tecnologia, selecionado de fontes confiáveis. Sem clickbait, sem site aleatório no meio.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <nav class="filter-bar" aria-label="Filtrar por fonte">
+        <a class="filter-chip <%= !activeSource ? 'is-active' : '' %>" href="/noticias">Todas</a>
+        <% sources.forEach((source) => { %>
+          <a class="filter-chip <%= activeSource && activeSource.slug === source.slug ? 'is-active' : '' %>" href="/noticias?fonte=<%= encodeURIComponent(source.slug) %>">
+            <%= source.name %>
+            <span><%= source.total %></span>
+          </a>
+        <% }) %>
+      </nav>
+
+      <% if (news.length > 0) { %>
+        <div class="news-grid news-grid--page">
+          <% news.forEach((item) => { %>
+            <%- include('partials/news-card', { item, relativeTime }) %>
+          <% }) %>
+        </div>
+
+        <% if (totalPages > 1) { %>
+          <% const base = activeSource ? `/noticias?fonte=${encodeURIComponent(activeSource.slug)}&pagina=` : '/noticias?pagina='; %>
+          <nav class="pagination" aria-label="Paginação">
+            <% if (page > 1) { %>
+              <a class="pagination-link" href="<%= base %><%= page - 1 %>" rel="prev">← Anterior</a>
+            <% } else { %>
+              <span class="pagination-link is-disabled">← Anterior</span>
+            <% } %>
+            <span class="pagination-status">Página <%= page %> de <%= totalPages %> · <%= total %> notícias</span>
+            <% if (page < totalPages) { %>
+              <a class="pagination-link" href="<%= base %><%= page + 1 %>" rel="next">Próxima →</a>
+            <% } else { %>
+              <span class="pagination-link is-disabled">Próxima →</span>
+            <% } %>
+          </nav>
+        <% } %>
+      <% } else { %>
+        <div class="empty-state">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+          <h2>Nada por aqui ainda</h2>
+          <p>A coleta de notícias pode estar em andamento ou as fontes estão fora do ar. Tente novamente em alguns minutos.</p>
+          <a class="btn btn-ghost" href="/noticias">Atualizar página</a>
+        </div>
+      <% } %>
+
+      <p class="news-disclaimer">
+        As manchetes e resumos pertencem aos veículos originais. A Fantasmas IoT apenas indexa os feeds públicos de
+        G1, Canaltech, Olhar Digital, The Verge, Ars Technica, MIT Technology Review, WIRED e Hacker News.
+      </p>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer', { settings, whatsappUrl, currentYear }) %>

@@ -62,11 +62,8 @@ export function createApp() {
 
   app.get('/api/health', (_req, res) => {
     const database = databaseHealth();
-    res.status(database ? 200 : 503).json({
-      ok: database,
-      database,
-      uptime: Math.round(process.uptime()),
-    });
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(database ? 200 : 503).json({ ok: database });
   });
 
   app.use((req, res) => {

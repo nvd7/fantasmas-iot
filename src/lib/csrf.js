@@ -12,8 +12,10 @@ function sign(raw) {
 export function issueCsrfToken(res) {
   const raw = randomToken(24);
   const token = `${raw}.${sign(raw)}`;
+  // HttpOnly: o cliente recebe o token no body/meta, nǜo precisa ler o cookie.
+  // O cookie s�� viaja automaticamente para a compara��ǜo double-submit no servidor.
   setCookie(res, config.session.csrfCookieName, token, {
-    httpOnly: false,
+    httpOnly: true,
     secure: config.cookieSecure,
     sameSite: 'Strict',
     maxAge: CSRF_TTL_SECONDS,

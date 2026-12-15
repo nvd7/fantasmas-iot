@@ -38,4 +38,10 @@ export const refreshLimiter = base(
   'Limite de atualizações atingido. Tente novamente mais tarde.',
 );
 
+export const passwordChangeLimiter = base(
+  15 * 60 * 1000,
+  5,
+  'Muitas tentativas de troca de senha. Aguarde 15 minutos.',
+);
+
 export const csrfLimiter = base(15 * 60 * 1000, 120, 'Muitas solicitações de formulário. Recarregue a página.');

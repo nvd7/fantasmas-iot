@@ -169,6 +169,103 @@ test('fonte com url arbitraria nao pode ser cadastrada', async () => {
   assert.equal(patch.status, 400);
 });
 
+test('health nao expoe uptime nem detalhes internos', async () => {
+  const response = await request('/api/health');
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(typeof body.ok, 'boolean');
+  assert.equal('uptime' in body, false);
+  assert.equal('database' in body, false);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+});
+
+test('csrf cookie e httpOnly e sameSite strict', async () => {
+  jar.clear();
+  const response = await request('/api/csrf');
+  assert.equal(response.status, 200);
+  const cookies = response.headers.getSetCookie?.() ?? [];
+  const csrfCookie = cookies.find((cookie) => cookie.startsWith('fiot_csrf='));
+  assert.ok(csrfCookie);
+  assert.match(csrfCookie, /HttpOnly/i);
+  assert.match(csrfCookie, /SameSite=Strict/i);
+});
+
+test('login invalida sessoes anteriores (rotacao completa)', async () => {
+  jar.clear();
+  const firstCsrf = (await (await request('/api/csrf')).json()).token;
+  const firstLogin = await request('/api/admin/login', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-csrf-token': firstCsrf, origin: base },
+    body: JSON.stringify({ email: 'admin@test.local', password: 'Test!Password1234' }),
+  });
+  assert.equal(firstLogin.status, 200);
+  const firstSid = jar.get('fiot_sid');
+  assert.ok(firstSid);
+
+  // Novo login deve invalidar a sessão anterior.
+  const secondCsrf = (await (await request('/api/csrf')).json()).token;
+  const secondLogin = await request('/api/admin/login', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-csrf-token': secondCsrf, origin: base },
+    body: JSON.stringify({ email: 'admin@test.local', password: 'Test!Password1234' }),
+  });
+  assert.equal(secondLogin.status, 200);
+  const secondSid = jar.get('fiot_sid');
+  assert.ok(secondSid);
+  assert.notEqual(firstSid, secondSid);
+
+  // Sessão antiga não pode mais acessar admin.
+  const oldJar = new Map([['fiot_sid', firstSid]]);
+  const oldCookie = [...oldJar.entries()].map(([k, v]) => `${k}=${v}`).join('; ');
+  const reuse = await fetch(base + '/api/admin/overview', { headers: { cookie: oldCookie } });
+  assert.equal(reuse.status, 401);
+});
+
+test('conta bloqueada retorna 401 generico sem vazar estado', async () => {
+  // Cria um usuário dedicado para lockout.
+  const { run: dbRun, get: dbGet } = await import('../src/db.js');
+  const { hashPassword: hp } = await import('../src/lib/passwords.js');
+  const email = 'lock@test.local';
+  const existing = dbGet('SELECT id FROM users WHERE email = ?', email);
+  if (!existing) {
+    const ts = Date.now();
+    dbRun(
+      `INSERT INTO users (name, email, password_hash, role, created_at, updated_at)
+       VALUES ('Lock', ?, ?, 'admin', ?, ?)`,
+      email,
+      await hp('Lock!Password1234'),
+      ts,
+      ts,
+    );
+  } else {
+    dbRun('UPDATE users SET failed_attempts = 0, locked_until = NULL WHERE id = ?', existing.id);
+  }
+
+  // 5 tentativas erradas para bloquear.
+  for (let i = 0; i < 5; i++) {
+    jar.clear();
+    const token = (await (await request('/api/csrf')).json()).token;
+    const res = await request('/api/admin/login', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-csrf-token': token, origin: base },
+      body: JSON.stringify({ email, password: 'Wrong!Password1234' }),
+    });
+    assert.equal(res.status, 401);
+  }
+
+  // Mesmo com senha correta, conta bloqueada responde 401 genérico.
+  jar.clear();
+  const token = (await (await request('/api/csrf')).json()).token;
+  const locked = await request('/api/admin/login', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-csrf-token': token, origin: base },
+    body: JSON.stringify({ email, password: 'Lock!Password1234' }),
+  });
+  assert.equal(locked.status, 401);
+  const body = await locked.json();
+  assert.equal(body.error, 'E-mail ou senha incorretos.');
+});
+
 async function adminPanelToken() {
   const response = await request('/admin');
   const html = await response.text();

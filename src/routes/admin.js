@@ -19,7 +19,7 @@ import {
 import { recordAudit } from '../lib/audit.js';
 import { refreshAllSources, isRefreshing, sourceCatalog } from '../services/news.js';
 import { getSettings, updateSettings } from '../services/settings.js';
-import { apiLimiter, loginLimiter, refreshLimiter } from '../middleware/rate-limit.js';
+import { apiLimiter, loginLimiter, refreshLimiter, passwordChangeLimiter } from '../middleware/rate-limit.js';
 import { requireAdminCsrf, requireAuth } from '../middleware/auth.js';
 import { noStore } from '../middleware/security.js';
 import { initials } from '../lib/format.js';
@@ -107,12 +107,14 @@ adminRouter.post(
       return loginFailed(res);
     }
 
-    if (user.locked_until && Number(user.locked_until) > Date.now()) {
+    // Sempre verifica a senha (inclusive em conta bloqueada) para nǜo criar
+    // orǭculo de timing que diferencie "conta existe/bloqueada" de "nǜo existe".
+    const locked = Number(user.locked_until ?? 0) > Date.now();
+    const valid = await verifyPassword(body.password, user.password_hash);
+    if (locked) {
       recordAudit({ req, action: 'admin.login_blocked', target: user.email });
       return loginFailed(res);
     }
-
-    const valid = await verifyPassword(body.password, user.password_hash);
     if (!valid) {
       const attempts = Number(user.failed_attempts) + 1;
       const lockedUntil = attempts >= MAX_FAILED_ATTEMPTS ? Date.now() + LOCK_MS : null;
@@ -134,6 +136,8 @@ adminRouter.post(
       nowMs,
       user.id,
     );
+    // Invalida sess��es anteriores no login para reduzir janela de sequestro.
+    destroyUserSessions(user.id);
     createSession(user.id, req, res);
     recordAudit({ req, user: { id: user.id, email: user.email }, action: 'admin.login', target: user.email });
     return res.json({ ok: true });
@@ -397,7 +401,7 @@ adminRouter.put('/api/admin/settings', requireAdminCsrf, (req, res) => {
   res.json({ ok: true, settings });
 });
 
-adminRouter.post('/api/admin/account/password', requireAdminCsrf, asyncHandler(async (req, res) => {
+adminRouter.post('/api/admin/account/password', passwordChangeLimiter, requireAdminCsrf, asyncHandler(async (req, res) => {
   const body = req.body ?? {};
   const currentPassword = typeof body.current_password === 'string' ? body.current_password : '';
   const newPassword = typeof body.new_password === 'string' ? body.new_password : '';

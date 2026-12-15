@@ -1,4 +1,4 @@
-import helmet from 'helmet';
+﻿import helmet from 'helmet';
 import { config } from '../config.js';
 import { HttpError } from '../lib/errors.js';
 import { anonymizedIp } from '../lib/tokens.js';
@@ -9,6 +9,7 @@ const contentSecurityPolicy = {
     'default-src': ["'self'"],
     'base-uri': ["'none'"],
     'object-src': ["'none'"],
+    'frame-src': ["'none'"],
     'script-src': ["'self'"],
     'style-src': ["'self'"],
     'img-src': ["'self'", 'data:', 'https:'],
@@ -41,7 +42,7 @@ export const securityHeaders = helmet({
 export function additionalHeaders(req, res, next) {
   res.setHeader(
     'Permissions-Policy',
-    'camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), serial=()',
+    'camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), serial=(), fullscreen=(), display-capture=(), picture-in-picture=(), screen-wake-lock=()',
   );
   res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
   if (req.path === '/admin' || req.path.startsWith('/admin/') || req.path.startsWith('/api/admin')) {

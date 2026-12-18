@@ -29,7 +29,7 @@
       </ul>
       <p>
         Para proteger o formulário contra abuso, registramos um identificador derivado do endereço IP
-        (hash SHA-256, não reversível) e o navegador utilizado. Não guardamos o IP em texto puro.
+        (HMAC-SHA-256 com segredo do servidor, não reversível sem o segredo) e o navegador utilizado. Não guardamos o IP em texto puro.
       </p>
 
       <h2>Para que usamos</h2>

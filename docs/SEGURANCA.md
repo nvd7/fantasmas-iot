@@ -6,8 +6,9 @@
 - **Autenticação:** sessão com cookie `HttpOnly; SameSite=Strict; Secure` (produção), rotação a cada login, idle timeout de 2h, TTL absoluto de 12h, limites de tentativas (5 falhas → 15min) e rate limit de login (10/15min).
 - **CSRF:** token público com assinatura (cookie + header); token de sessão para painel; exigência de `Origin` e `Content-Type: application/json`.
 - **Validação:** validadores centralizados (texto, e-mail, URL https, telefone, boolean, inteiro, tags, `oneOf`); IDs numéricos validados; sem concatenação de query.
-- **Armazenamento:** SQLite nativo com prepared statements e foreign keys; senhas com scrypt; IP armazenado como hash SHA-256.
+- **Armazenamento:** SQLite nativo com prepared statements e foreign keys; senhas com scrypt; IP armazenado como HMAC-SHA-256 com segredo do servidor (não enumerável sem o segredo).
 - **Rede:** catálogo fechado de feeds aprovados (8 fontes), redirect revalidado, limite de tamanho de feed (2MB), timeout de 12s, dedupe por GUID.
+- **Configuração:** `NODE_ENV` validado por allowlist (`production`, `development`, `test`); valor inválido aborta o boot em vez de cair silenciosamente em modo desenvolvimento.
 
 ## Decisões de pentest
 

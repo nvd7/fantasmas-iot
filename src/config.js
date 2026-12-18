@@ -24,7 +24,11 @@ function parseBoolean(value, fallback) {
   return fallback;
 }
 
-const nodeEnv = process.env.NODE_ENV === 'production' ? 'production' : 'development';
+const rawNodeEnv = process.env.NODE_ENV;
+if (rawNodeEnv && !['production', 'development', 'test'].includes(rawNodeEnv)) {
+  fail(`NODE_ENV inválido: "${rawNodeEnv}". Use production, development ou test.`);
+}
+const nodeEnv = rawNodeEnv === 'production' ? 'production' : 'development';
 const isProduction = nodeEnv === 'production';
 
 let publicOrigin;

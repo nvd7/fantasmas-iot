@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { config } from '../config.js';
 
 export function randomToken(bytes = 32) {
   return crypto.randomBytes(bytes).toString('base64url');
@@ -24,6 +25,12 @@ export function clientIp(req) {
   return req.ip ?? req.socket?.remoteAddress ?? 'desconhecido';
 }
 
+// HMAC com segredo do servidor: SHA-256 puro sobre IPv4 é enumerável
+// (2^32) e tornaria o hash reversível por força bruta. O segredo impede
+// o ataque offline mesmo com o banco em mãos.
 export function anonymizedIp(req) {
-  return sha256(`ip:${clientIp(req)}`);
+  return crypto
+    .createHmac('sha256', config.sessionSecret)
+    .update(`ip:${clientIp(req)}`)
+    .digest('hex');
 }

@@ -111,6 +111,7 @@ test('login com credenciais validas abre sessão com cookie seguro', async () =>
     body: JSON.stringify({ email: 'admin@test.local', password: 'Test!Password1234' }),
   });
   assert.equal(login.status, 200);
+  assert.match(login.headers.get('cache-control') ?? '', /no-store/);
 
   const cookies = login.headers.getSetCookie?.() ?? [];
   const sidCookie = cookies.find((cookie) => cookie.startsWith('fiot_sid='));
@@ -264,6 +265,26 @@ test('conta bloqueada retorna 401 generico sem vazar estado', async () => {
   assert.equal(locked.status, 401);
   const body = await locked.json();
   assert.equal(body.error, 'E-mail ou senha incorretos.');
+});
+
+test('hash de IP nao e SHA-256 puro (nao enumeravel)', async () => {
+  const crypto = await import('node:crypto');
+  const { anonymizedIp } = await import('../src/lib/tokens.js');
+  const stored = anonymizedIp({ ip: '203.0.113.10', socket: {} });
+  const plain = crypto.createHash('sha256').update('ip:203.0.113.10').digest('hex');
+  assert.notEqual(stored, plain);
+  assert.equal(stored.length, 64);
+});
+
+test('NODE_ENV invalido falha o boot', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const configUrl = new URL('../src/config.js', import.meta.url).href;
+  const run = spawnSync(process.execPath, ['--input-type=module', '-e', `import(${JSON.stringify(configUrl)})`], {
+    env: { ...process.env, NODE_ENV: 'prod' },
+    encoding: 'utf8',
+  });
+  assert.notEqual(run.status, 0);
+  assert.match(String(run.stderr), /NODE_ENV/);
 });
 
 async function adminPanelToken() {

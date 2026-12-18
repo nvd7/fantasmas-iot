@@ -82,6 +82,7 @@ adminRouter.get('/admin', (req, res) => {
 
 adminRouter.post(
   '/api/admin/login',
+  noStore,
   loginLimiter,
   requireCsrf,
   asyncHandler(async (req, res) => {
@@ -146,6 +147,7 @@ adminRouter.post(
 
 adminRouter.post(
   '/api/admin/logout',
+  noStore,
   requireAuth,
   requireAdminCsrf,
   (req, res) => {

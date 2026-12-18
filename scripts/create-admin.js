@@ -61,7 +61,8 @@ async function main() {
     throw new Error('uso: npm run admin:create -- email@dominio.com');
   }
 
-  let password = process.argv[3] ?? process.env.ADMIN_PASSWORD ?? '';
+  // Senha nunca por argv: argumentos ficam visíveis na lista de processos.
+  let password = process.env.ADMIN_PASSWORD ?? '';
   if (!password) {
     password = await askHidden('Senha do administrador (não aparece): ');
   }
